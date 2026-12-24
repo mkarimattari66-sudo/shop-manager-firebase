@@ -65,7 +65,8 @@ input,select,textarea{border-radius:11px;padding:11px;background:var(--card)}inp
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body>
 <aside id="nav"></aside><main id="m"></main>
 <div id="ov"><div><div id="rc"></div><div class="act" style="background:var(--card);padding:8px;flex-direction:column"><input id="wp" inputmode="tel" placeholder="Customer WhatsApp number" oninput="waUp()"><a id="wl" class="b" target="_blank" rel="noopener noreferrer" style="background:#25a244;color:#fff;text-align:center;text-decoration:none">Open WhatsApp</a><textarea id="wt" rows="5" readonly onclick="this.select()"></textarea><div class="act" style="margin:0"><button class="b" onclick="waCopy()">Copy bill</button><button class="b" onclick="waShare()">Share</button></div><div class="act" style="margin:0"><button class="b gd" onclick="pdfGo(1)">Share PDF on WhatsApp</button><button class="b" onclick="pdfGo(0)">Save PDF</button></div></div><div class="act"><button class="b gd" onclick="window.print()">Print</button><button class="b" onclick="closeR()">Close</button></div></div></div>
-<style>#login{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 10%,#6d65ff,transparent 45%),radial-gradient(circle at 90% 90%,#22c3a6,transparent 40%),#111736}
+<style>#login form{display:none}#login.ask form{display:block}#login:not(.ask)::after{content:'Khul raha hai…';color:#fff;font-size:19px;font-weight:700}
+#login{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 10%,#6d65ff,transparent 45%),radial-gradient(circle at 90% 90%,#22c3a6,transparent 40%),#111736}
 #login form{width:100%;max-width:380px;background:#fff;color:#141a2e;border-radius:24px;padding:32px 28px;text-align:center}
 #login input:not([type=checkbox]){background:#f7f8fc;color:#141a2e;margin-bottom:10px}#login .b{width:100%;margin-top:10px}#lm{color:#c4322b;min-height:22px}
 </style>
@@ -80,19 +81,22 @@ input,select,textarea{border-radius:11px;padding:11px;background:var(--card)}inp
 // Firebase se jorne wala hissa
 (()=>{
 let ready;const user=new Promise(r=>ready=r);
-const msg=t=>document.getElementById('lm').textContent=t;
+const ask=()=>document.getElementById('login')?.classList.add('ask');
+const msg=t=>{if(t)ask();document.getElementById('lm').textContent=t};
 const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;a.click()}};
 window.claude={use:async n=>n=='db'?user:downloads};
 if(typeof FIREBASE_CONFIG=='undefined'||!FIREBASE_CONFIG){msg('firebase-config.js mein apna Firebase config paste karein.');return}
 if(!window.firebase){msg('Internet check karke page dobara kholein.');return}
 firebase.initializeApp(FIREBASE_CONFIG);
 const auth=firebase.auth(),fs=firebase.firestore();
+// login is phone par yaad rehta hai jab tak Logout na dabayein
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
 fs.enablePersistence().catch(()=>{});
 document.getElementById('lf').onsubmit=e=>{e.preventDefault();msg('');auth.signInWithEmailAndPassword(em.value,pw.value).catch(()=>msg('Login nahi hua. Email, password aur internet check karein.'))};
 // data JSON text mein save hota hai taake har qism ka data Firestore qabool kare
 const snap=d=>({id:d.id,exists:d.exists,data:()=>d.exists?JSON.parse(d.data().j):undefined});
 auth.onAuthStateChanged(u=>{
-  if(!u)return;
+  if(!u){ask();return}
   const root='shops/'+u.uid+'/';
   ready({
     doc:p=>{const r=fs.doc(root+p);return{get:async()=>snap(await r.get()),set:v=>r.set({j:JSON.stringify(v)}),delete:()=>r.delete(),onSnapshot:(cb,err)=>r.onSnapshot(d=>cb(snap(d)),err)}},
