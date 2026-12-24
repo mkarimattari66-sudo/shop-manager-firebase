@@ -50,7 +50,7 @@ aside{background:linear-gradient(180deg,var(--side),#1e2260);overflow-y:auto}
 aside button{border:0;border-radius:12px;white-space:nowrap}aside button:hover{background:#ffffff0f;color:#fff}
 aside button.on{background:var(--brand);color:#fff;box-shadow:0 6px 16px #4f46e566}
 aside button::before{margin-right:9px}
-aside button:nth-of-type(1)::before{content:"📊"}aside button:nth-of-type(2)::before{content:"🛒"}aside button:nth-of-type(3)::before{content:"🔄"}aside button:nth-of-type(4)::before{content:"👥"}aside button:nth-of-type(5)::before{content:"📦"}aside button:nth-of-type(6)::before{content:"➕"}aside button:nth-of-type(7)::before{content:"📈"}aside button:nth-of-type(8)::before{content:"🧾"}aside button:nth-of-type(9)::before{content:"💸"}aside button:nth-of-type(10)::before{content:"💵"}aside button:nth-of-type(11)::before{content:"📉"}aside button:nth-of-type(12)::before{content:"🚚"}aside button:nth-of-type(13)::before{content:"⚙️"}
+aside button:nth-of-type(1)::before{content:"📊"}aside button:nth-of-type(2)::before{content:"🛒"}aside button:nth-of-type(3)::before{content:"🔄"}aside button:nth-of-type(4)::before{content:"👥"}aside button:nth-of-type(5)::before{content:"📦"}aside button:nth-of-type(6)::before{content:"➕"}aside button:nth-of-type(7)::before{content:"📈"}aside button:nth-of-type(8)::before{content:"🧾"}aside button:nth-of-type(9)::before{content:"💸"}aside button:nth-of-type(10)::before{content:"💵"}aside button:nth-of-type(11)::before{content:"📉"}aside button:nth-of-type(12)::before{content:"🚚"}aside button:nth-of-type(13)::before{content:"⚙️"}aside button:nth-of-type(14)::before{content:"🛡️"}
 .card,.st,.tile{border-radius:16px;box-shadow:var(--sh)}
 .st{border-top:1px solid var(--line);position:relative;overflow:hidden;padding:16px}
 .st::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--brand),#22c3a6)}
@@ -65,35 +65,35 @@ input,select,textarea{border-radius:11px;padding:11px;background:var(--card)}inp
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script></head><body>
 <aside id="nav"></aside><main id="m"></main>
 <div id="ov"><div><div id="rc"></div><div class="act" style="background:var(--card);padding:8px;flex-direction:column"><input id="wp" inputmode="tel" placeholder="Customer WhatsApp number" oninput="waUp()"><a id="wl" class="b" target="_blank" rel="noopener noreferrer" style="background:#25a244;color:#fff;text-align:center;text-decoration:none">Open WhatsApp</a><textarea id="wt" rows="5" readonly onclick="this.select()"></textarea><div class="act" style="margin:0"><button class="b" onclick="waCopy()">Copy bill</button><button class="b" onclick="waShare()">Share</button></div><div class="act" style="margin:0"><button class="b gd" onclick="pdfGo(1)">Share PDF on WhatsApp</button><button class="b" onclick="pdfGo(0)">Save PDF</button></div></div><div class="act"><button class="b gd" onclick="window.print()">Print</button><button class="b" onclick="closeR()">Close</button></div></div></div>
-<style>#login form{display:none}#login.ask form{display:block}#login:not(.ask)::after{content:'Khul raha hai…';color:#fff;font-size:19px;font-weight:700}
+<style>#login form{display:none}#login.ask form{display:block}#login:not(.ask)::after{content:'Loading…';color:#fff;font-size:19px;font-weight:700}
 #login{position:fixed;inset:0;z-index:99;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 15% 10%,#6d65ff,transparent 45%),radial-gradient(circle at 90% 90%,#22c3a6,transparent 40%),#111736}
 #login form{width:100%;max-width:380px;background:#fff;color:#141a2e;border-radius:24px;padding:32px 28px;text-align:center}
 #login input:not([type=checkbox]){background:#f7f8fc;color:#141a2e;margin-bottom:10px}#login .b{width:100%;margin-top:10px}#lm{color:#c4322b;min-height:22px}
 </style>
 <div id="login"><form id="lf"><div style="font-size:44px">🛍️</div><h1>Shop Manager Pro</h1><p id="lm" role="alert"></p>
 <input id="em" type="email" placeholder="Email" autocomplete="username" required><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required>
-<label style="flex-direction:row;align-items:center"><input type="checkbox" style="width:auto" onchange="pw.type=this.checked?'text':'password'"> Password dikhayein</label><button class="b">Login</button></form></div>
+<label style="flex-direction:row;align-items:center"><input type="checkbox" style="width:auto" onchange="pw.type=this.checked?'text':'password'"> Show password</label><button class="b">Login</button></form></div>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="firebase-config.js"></script>
 <script>
-// Firebase se jorne wala hissa
+// Firebase connection
 (()=>{
 let ready;const user=new Promise(r=>ready=r);
 const ask=()=>document.getElementById('login')?.classList.add('ask');
 const msg=t=>{if(t)ask();document.getElementById('lm').textContent=t};
 const downloads={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;a.click()}};
 window.claude={use:async n=>n=='db'?user:downloads};
-if(typeof FIREBASE_CONFIG=='undefined'||!FIREBASE_CONFIG){msg('firebase-config.js mein apna Firebase config paste karein.');return}
-if(!window.firebase){msg('Internet check karke page dobara kholein.');return}
+if(typeof FIREBASE_CONFIG=='undefined'||!FIREBASE_CONFIG){msg('Paste your Firebase config into firebase-config.js.');return}
+if(!window.firebase){msg('Check your internet connection and reload the page.');return}
 firebase.initializeApp(FIREBASE_CONFIG);
 const auth=firebase.auth(),fs=firebase.firestore();
-// login is phone par yaad rehta hai jab tak Logout na dabayein
+// stay signed in on this device until Logout
 auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
 fs.enablePersistence().catch(()=>{});
-document.getElementById('lf').onsubmit=e=>{e.preventDefault();msg('');auth.signInWithEmailAndPassword(em.value,pw.value).catch(()=>msg('Login nahi hua. Email, password aur internet check karein.'))};
-// data JSON text mein save hota hai taake har qism ka data Firestore qabool kare
+document.getElementById('lf').onsubmit=e=>{e.preventDefault();msg('');auth.signInWithEmailAndPassword(em.value,pw.value).catch(()=>msg('Login failed. Check your email, password and internet connection.'))};
+// data is stored as JSON text so Firestore accepts any shape
 const snap=d=>({id:d.id,exists:d.exists,data:()=>d.exists?JSON.parse(d.data().j):undefined});
 auth.onAuthStateChanged(u=>{
   if(!u){ask();return}
@@ -120,10 +120,10 @@ let DEV=1;try{DEV=+localStorage.getItem('devno')||0;if(!(DEV>=1&&DEV<=9)){DEV=1+
 let SEEDING=false,SYNC='Cloud sync: connecting...',DB=null,LP={},PT=null,PUSHING=false,DIRTY=false,READY=false,META=false,EP=0,EPS=false,RT=null,LPSET='',SYN={},Q0={},MV={},LPR={},OWN={},SEEN={};
 const save=()=>{if(!SEEDING)D.ts=Date.now();persistLocal();schedPush()};
 let tab='dash',cart=[],day=today(),pq='',iq='',cat='';
-const tabs=[['dash','Dashboard'],['pos','Sale (POS)'],['ex','Exchange'],['cust','Customers'],['inv','Inventory'],['add','Stock In'],['rep','Reports'],['past','Past Sales'],['exp','Expenses'],['petty','Petty Cash'],['trend','Trends'],['sup','Suppliers'],['set','Settings']];
+const tabs=[['dash','Dashboard'],['pos','Sale (POS)'],['ex','Exchange'],['cust','Customers'],['inv','Inventory'],['add','Stock In'],['rep','Reports'],['past','Past Sales'],['exp','Expenses'],['petty','Petty Cash'],['trend','Trends'],['sup','Suppliers'],['set','Settings'],['admin','Admin Management']];
 const live=()=>D.sales.filter(s=>!s.void);
 function render(){D.exp=D.exp||[];D.cp=D.cp||[];$('#nav').innerHTML=`<div class="logo">${esc(D.set.name)}<small>Shop Manager Pro</small><small id="syn" style="margin-top:2px;opacity:.8">${SYNC}</small></div>`+tabs.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';render()">${t[1]}</button>`).join('');
-({dash:vDash,pos:vPos,ex:vEx,inv:vInv,add:vAdd,rep:vRep,cust:vCust,past:vPast,exp:vExp,petty:vPc,edit:vEdit,trend:vTrend,sup:vSup,set:vSet})[tab]();window.scrollTo(0,0)}
+({dash:vDash,pos:vPos,ex:vEx,inv:vInv,add:vAdd,rep:vRep,cust:vCust,past:vPast,exp:vExp,petty:vPc,edit:vEdit,trend:vTrend,sup:vSup,set:vSet,admin:()=>vAdm()})[tab]();window.scrollTo(0,0)}
 const stat=(a,b)=>`<div class="st"><b>${a}</b><span>${b}</span></div>`;
 const sum=(ss,f)=>ss.reduce((a,s)=>a+f(s),0),pcs=s=>s.items.reduce((a,c)=>a+c.qty,0),prof=s=>s.items.reduce((a,c)=>a+c.qty*(c.price-c.cost),0)-s.ds;
 
@@ -148,10 +148,10 @@ function qc(id,d){const c=cart.find(x=>x.id==id),i=ci(c);c.qty=Math.min(i.qty,c.
 function calc(){const sub=cart.reduce((a,c)=>a+c.qty*ci(c).price,0),ds=Math.min(sub,+($('#ds')?.value)||0),tx=(sub-ds)*D.set.tax/100;return{sub,ds,tx,tot:sub-ds+tx}}
 function cartV(){const keep=['cu','ph','ds','pm','pa'].map(k=>$('#'+k)?.value);
   $('#ct').innerHTML=`<b>Cart</b>${cart.length?cart.map(c=>`<div class="ln"><span>${esc(ci(c).name)} ${esc(ci(c).size)}<br><small>${rs(ci(c).price)}</small></span><span><button class="s" onclick="qc('${c.id}',-1)">-</button> ${c.qty} <button class="s" onclick="qc('${c.id}',1)">+</button></span></div>`).join(''):'<p class="empty">Tap an item to add it to the cart.</p>'}
-  <div class="row" style="margin-top:10px"><label>Customer<input id="cu"></label><label>Phone<input id="ph" inputmode="tel"></label></div><div class="row"><label>Discount (Rs.)<input id="ds" type="number" min="0" value="0" oninput="tots()"></label><label>Payment<select id="pm" onchange="payT()"><option>Cash</option><option>Card</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option value="Credit">Credit (Udhaar)</option></select></label><label id="pal" style="display:none">Paid now (Rs.)<input id="pa" type="number" min="0" value="0" oninput="tots()"></label></div><div id="tt"></div>
+  <div class="row" style="margin-top:10px"><label>Customer<input id="cu"></label><label>Phone<input id="ph" inputmode="tel"></label></div><div class="row"><label>Discount (Rs.)<input id="ds" type="number" min="0" value="0" oninput="tots()"></label><label>Payment<select id="pm" onchange="payT()"><option>Cash</option><option>Card</option><option>JazzCash</option><option>Easypaisa</option><option>Bank Transfer</option><option value="Credit">Credit</option></select></label><label id="pal" style="display:none">Paid now (Rs.)<input id="pa" type="number" min="0" value="0" oninput="tots()"></label></div><div id="tt"></div>
   <button class="b gd w" onclick="done()" ${cart.length?'':'disabled'}>Complete sale</button>`;
   ['cu','ph','ds','pm','pa'].forEach((k,x)=>{if(keep[x]!=null&&keep[x]!==undefined)$('#'+k).value=keep[x]});payT()}
-function tots(){const t=calc();$('#tt').innerHTML=`<div class="tot"><span>Subtotal</span><span>${rs(t.sub)}</span></div>${t.ds?`<div class="tot"><span>Discount</span><span>- ${rs(t.ds)}</span></div>`:''}${D.set.tax?`<div class="tot"><span>Tax ${D.set.tax}%</span><span>${rs(t.tx)}</span></div>`:''}<div class="tot big"><span>Total</span><span>${rs(t.tot)}</span></div>${$('#pm')?.value=='Credit'?`<div class="tot"><span>Paid now</span><span>${rs(Math.min(t.tot,+$('#pa').value||0))}</span></div><div class="tot"><span>Balance (udhaar)</span><span class="low">${rs(t.tot-Math.min(t.tot,+$('#pa').value||0))}</span></div>`:''}`}
+function tots(){const t=calc();$('#tt').innerHTML=`<div class="tot"><span>Subtotal</span><span>${rs(t.sub)}</span></div>${t.ds?`<div class="tot"><span>Discount</span><span>- ${rs(t.ds)}</span></div>`:''}${D.set.tax?`<div class="tot"><span>Tax ${D.set.tax}%</span><span>${rs(t.tx)}</span></div>`:''}<div class="tot big"><span>Total</span><span>${rs(t.tot)}</span></div>${$('#pm')?.value=='Credit'?`<div class="tot"><span>Paid now</span><span>${rs(Math.min(t.tot,+$('#pa').value||0))}</span></div><div class="tot"><span>Balance due</span><span class="low">${rs(t.tot-Math.min(t.tot,+$('#pa').value||0))}</span></div>`:''}`}
 function done(){if($('#pm').value=='Credit'&&!$('#cu').value.trim()){alert('Enter the customer name for a credit sale.');return}const t=calc(),s={no:nextNo(),date:today(),time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}),cust:$('#cu').value.trim(),ph:$('#ph').value.trim(),pay:$('#pm').value,
   items:cart.map(c=>{const i=ci(c);i.qty-=c.qty;return{id:i.id,name:i.name,size:i.size,sku:i.sku,supplier:i.supplier,brand:i.brand,type:i.type,cat:i.cat,cost:i.cost,price:i.price,qty:c.qty}}),sub:t.sub,ds:t.ds,tx:t.tx,total:t.tot};
   s.paid=s.pay=='Credit'?Math.min(t.tot,Math.max(0,+$('#pa').value||0)):t.tot;D.sales.push(s);cart=[];save();vPos();showR(s)}
@@ -386,7 +386,7 @@ function remLink(o){const msg=`Assalam o Alaikum ${o.name}, this is a reminder f
 function vCust(){const m=custs();CK=Object.keys(m);if(cusel&&m[cusel])return vLedger(m[cusel],cusel);cusel=null;
   const vs=Object.values(m),tot=vs.reduce((a,o)=>a+Math.max(0,o.bal),0);
   $('#m').innerHTML=`<h1>Customers (Credit)</h1><div class="stats">${stat(rs(tot),'Total credit to collect')}${stat(vs.filter(o=>o.bal>0).length,'Customers with balance')}</div><div class="row"><button class="b" onclick="exportCust()">Export customer credit (Excel)</button></div>
-  ${CK.length?`<div class="card tw"><table><tr><th>Customer</th><th>Phone</th><th class="n">Credit taken</th><th class="n">Paid</th><th class="n">Balance</th><th></th></tr>${CK.map((k,i)=>{const o=m[k];return `<tr><td>${esc(o.name)}</td><td>${esc(o.ph)}</td><td class="n">${rs(o.bill)}</td><td class="n">${rs(o.paid)}</td><td class="n ${o.bal>0?'low':''}">${rs(o.bal)}</td><td><button class="s" onclick="cusel=CK[${i}];vCust()">Open</button> <button class="s" onclick="recvP(${i})">Receive payment</button></td></tr>`}).join('')}</table></div>`:'<p class="empty">No credit customers yet. In Sale (POS), choose Payment: Credit (Udhaar) and enter the customer name.</p>'}`}
+  ${CK.length?`<div class="card tw"><table><tr><th>Customer</th><th>Phone</th><th class="n">Credit taken</th><th class="n">Paid</th><th class="n">Balance</th><th></th></tr>${CK.map((k,i)=>{const o=m[k];return `<tr><td>${esc(o.name)}</td><td>${esc(o.ph)}</td><td class="n">${rs(o.bill)}</td><td class="n">${rs(o.paid)}</td><td class="n ${o.bal>0?'low':''}">${rs(o.bal)}</td><td><button class="s" onclick="cusel=CK[${i}];vCust()">Open</button> <button class="s" onclick="recvP(${i})">Receive payment</button></td></tr>`}).join('')}</table></div>`:'<p class="empty">No credit customers yet. In Sale (POS), choose Payment: Credit and enter the customer name.</p>'}`}
 function vLedger(o,k){const ev=[];live().filter(s=>s.pay=='Credit'&&ck(s.cust)==k).forEach(s=>ev.push({d:s.date,t:'Credit sale #'+s.no,owe:s.total,rec:s.paid||0,s}));
   D.cp.filter(q=>ck(q.cust)==k).forEach(q=>ev.push({d:q.date,t:'Payment received',owe:0,rec:q.amt,q}));ev.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);let bal=0;
   $('#m').innerHTML=`<button class="s" onclick="cusel=null;vCust()">&larr; All customers</button><h1 style="margin-top:12px">${esc(o.name)}</h1><div class="stats">${stat(rs(o.bill),'Credit taken')}${stat(rs(o.paid),'Paid')}${stat(rs(o.bal),'Balance due')}</div>
@@ -478,9 +478,11 @@ function vSup(){const m={};const g=k=>m[k]||(m[k]={due:0,bought:0,pcs:0,hand:0,s
   live().forEach(s=>s.items.forEach(c=>{const o=g(c.supplier);o.sold+=c.qty;o.amt+=c.qty*c.price;o.prof+=c.qty*(c.price-c.cost)}));
   SUPS=Object.keys(m);$('#m').innerHTML=`<h1>Suppliers</h1><div class="stats">${stat(rs(Object.values(m).reduce((a,o)=>a+o.due,0)),'Total payable to suppliers')}</div>${Object.keys(m).length?`<div class="card tw"><table><tr><th>Supplier</th><th class="n">Purchased (cost)</th><th class="n">Pieces received</th><th class="n">In stock</th><th class="n">Pieces sold</th><th class="n">Sale</th><th class="n">Profit</th><th class="n">Payable (credit)</th><th></th></tr>${Object.entries(m).map(([k,o])=>`<tr><td>${esc(k)}</td><td class="n">${rs(o.bought)}</td><td class="n">${o.pcs}</td><td class="n">${o.hand}</td><td class="n">${o.sold}</td><td class="n">${rs(o.amt)}</td><td class="n">${rs(o.prof)}</td><td class="n ${o.due>0?'low':''}">${rs(o.due)}</td><td>${o.due>0?`<button class="s" onclick="payS(${SUPS.indexOf(k)})">Record payment</button>`:''}</td></tr>`).join('')}</table></div>`:'<p class="empty">No suppliers yet.</p>'}`}
 
+function vAdm(){
+  $('#m').innerHTML=`<h1>Admin Management</h1><h2>Cloud sync</h2><div class="card"><p style="margin-top:0" id="syn2">${SYNC}</p><p style="color:var(--mut)">${storInfo()}</p><p style="color:var(--mut)">Your data is saved on this device and, when available, in the cloud so it shows on every device you open this link on (signed in to the same account).</p><div class="act"><button class="b" onclick="cloudUp()">Upload this device to cloud</button><button class="b" onclick="cloudDown()">Load data from cloud</button></div></div><h2>Reset</h2><div class="card"><p style="margin-top:0;color:var(--mut)">Delete all items, sales and stock history, so you can upload new data. Shop name and settings are kept.</p><button class="b rd" onclick="resetAll()">Delete all data</button></div><h2>Backup</h2><div class="card"><p style="margin-top:0;color:var(--mut)">Copy the code below and keep it somewhere safe (WhatsApp / Notes). On a new device, paste it here and press Restore.</p><textarea id="bk" rows="4">${esc(JSON.stringify(D))}</textarea><div class="act"><button class="b" onclick="restore()">Restore</button></div></div>`}
 function vSet(){const s=D.set;
   $('#m').innerHTML=`<h1>Settings</h1><div class="card"><div class="row"><label>Shop name<input id="sn" value="${esc(s.name)}"></label><label>Phone<input id="sp" value="${esc(s.phone)}"></label></div><div class="row"><label>Address<input id="sa" value="${esc(s.addr)}"></label><label>Tax % (0 = none)<input id="st" type="number" min="0" value="${s.tax}"></label></div><button class="b gd" onclick="setS()">Save</button></div>
-  <h2>This device</h2><div class="card"><div class="row"><label style="max-width:220px">Device number (1-9)<input id="dv" type="number" min="1" max="9" value="${DEV}" onchange="setDev(this.value)"></label></div><p style="color:var(--mut);margin:0">Give each device you use a different number. It becomes the last digit of receipt numbers, so two devices never issue the same receipt number.</p></div><h2>Cloud sync</h2><div class="card"><p style="margin-top:0" id="syn2">${SYNC}</p><p style="color:var(--mut)">${storInfo()}</p><p style="color:var(--mut)">Your data is saved on this device and, when available, in the cloud so it shows on every device you open this link on (signed in to the same account).</p><div class="act"><button class="b" onclick="cloudUp()">Upload this device to cloud</button><button class="b" onclick="cloudDown()">Load data from cloud</button></div></div><h2>Reset</h2><div class="card"><p style="margin-top:0;color:var(--mut)">Delete all items, sales and stock history, so you can upload new data. Shop name and settings are kept.</p><button class="b rd" onclick="resetAll()">Delete all data</button></div><h2>Backup</h2><div class="card"><p style="margin-top:0;color:var(--mut)">Copy the code below and keep it somewhere safe (WhatsApp / Notes). On a new device, paste it here and press Restore.</p><textarea id="bk" rows="4">${esc(JSON.stringify(D))}</textarea><div class="act"><button class="b" onclick="restore()">Restore</button></div></div>`}
+  <h2>This device</h2><div class="card"><div class="row"><label style="max-width:220px">Device number (1-9)<input id="dv" type="number" min="1" max="9" value="${DEV}" onchange="setDev(this.value)"></label></div><p style="color:var(--mut);margin:0">Give each device you use a different number. It becomes the last digit of receipt numbers, so two devices never issue the same receipt number.</p></div>`}
 function setS(){D.set={name:$('#sn').value.trim()||'My Shop',phone:$('#sp').value.trim(),addr:$('#sa').value.trim(),tax:+$('#st').value||0};save();render()}
 function restore(){try{const x=JSON.parse($('#bk').value);if(!x.inv||!x.sales)throw 0;if(!confirm('This will replace the current data. Continue?'))return;D=x;D.rv=2;D.ts=Date.now();setTimeout(replaceCloud,0);D.set=Object.assign({name:'My Shop',phone:'',addr:'Karachi',tax:0},D.set);save();render()}catch(e){alert('Invalid backup code.')}}
 if(D.rv!=2){const keep=D.set;SEEDING=true;D={inv:[],sales:[],buys:[],no:1,sk:1,set:keep,rv:2,ts:0};loadRows(SEED,today());SEEDING=false}
@@ -507,21 +509,60 @@ h1{font-size:22px;margin-bottom:12px}
 }
 </style>
 <script>
-// mobile menu aur Settings mein Logout
+// mobile menu and Logout in Settings
 (()=>{
 const draw=render;
 window.render=function(){
   draw();
   const n=document.getElementById('nav');n.classList.remove('open');
-  const b=document.createElement('button');b.className='menu-btn';b.textContent='Menu';b.setAttribute('aria-label','Sab options');
-  b.onclick=()=>b.textContent=n.classList.toggle('open')?'Band karein':'Menu';n.append(b);
+  const b=document.createElement('button');b.className='menu-btn';b.textContent='Menu';b.setAttribute('aria-label','All options');
+  b.onclick=()=>b.textContent=n.classList.toggle('open')?'Close':'Menu';n.append(b);
   if(tab=='set'){
     const o=document.createElement('button');o.id='out';o.className='s';o.textContent='Logout';
-    o.onclick=()=>{if(confirm('Logout karein?'))firebase.auth().signOut().then(()=>location.reload())};
+    o.onclick=()=>{if(confirm('Log out?'))firebase.auth().signOut().then(()=>location.reload())};
     document.getElementById('m').append(o);
   }
 };
 render();
+})();
+</script>
+<script>
+// Admin Management ka password (Firestore mein sirf hash save hota hai)
+(()=>{
+let open=false;
+const open_=vAdm,m=()=>document.getElementById('m');
+const hash=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(firebase.auth().currentUser.uid+':'+t));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+const ref=()=>firebase.firestore().doc('shops/'+firebase.auth().currentUser.uid+'/lock/admin');
+const say=t=>{const e=document.getElementById('am');if(e)e.textContent=t};
+async function gate(){
+  m().innerHTML='<h1>Admin Management</h1><div class="card" id="gate" style="max-width:420px"><p>Loading…</p></div>';
+  const box=document.getElementById('gate');
+  try{
+    const d=await ref().get();
+    if(!box.isConnected)return;
+    const isNew=!d.exists;
+    if(isNew&&d.metadata?.fromCache)throw 0;
+    box.innerHTML=`<form id="af"><p>${isNew?'Create an admin password (at least 4 characters).':'Enter the admin password.'}</p><input id="a1" type="password" placeholder="Admin password" autocomplete="new-password" minlength="4" required>${isNew?'<input id="a2" type="password" placeholder="Repeat password" autocomplete="new-password" required style="margin-top:8px">':''}<p id="am" class="low" role="alert"></p><button class="b w">${isNew?'Save password':'Unlock'}</button></form>`;
+    document.getElementById('af').onsubmit=async e=>{
+      e.preventDefault();const p=document.getElementById('a1').value;
+      if(isNew&&p!==document.getElementById('a2').value)return say('Passwords do not match.');
+      try{
+        const h=await hash(p);
+        if(isNew)await ref().set({h});else if(h!==d.data().h)return say('Wrong password.');
+        open=true;if(tab=='admin')render();
+      }catch{say('Could not save. Check your internet connection.')}
+    };
+  }catch{if(box.isConnected)box.innerHTML='<p>Cannot check the password. Connect to the internet and open this page again.</p>'}
+}
+window.vAdm=function(){
+  if(!open){if(!document.getElementById('gate'))gate();return}
+  open_();
+  const b=document.createElement('button');b.className='b';b.textContent='Lock';b.style.marginTop='14px';
+  b.onclick=()=>{open=false;m().innerHTML='';render()};m().append(b);
+};
+// kisi aur page par jate hi dobara lock
+const draw=window.render;
+window.render=function(){if(tab!='admin')open=false;draw()};
 })();
 </script>
 </body></html>
